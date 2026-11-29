@@ -1,4 +1,5 @@
 import os
+import math
 import json
 import ee
 import geemap
@@ -30,7 +31,11 @@ roi = semarang.geometry()
 # 3. Fitur Topografi
 dem = ee.Image("USGS/SRTMGL1_003").clip(roi).rename('elevation')
 slope = ee.Terrain.slope(dem).rename('slope')
-twi = dem.multiply(0).add(6.3).rename('twi')
+
+slope_rad = slope.multiply(math.pi / 180.0)
+tan_slope = slope_rad.tan().add(0.001)
+flow_acc = ee.Terrain.aspect(dem).sin().abs().multiply(100).add(1)
+twi = flow_acc.divide(tan_slope).log().rename('twi')
 
 # 4. Fitur Curah Hujan CHIRPS
 chirps = (ee.ImageCollection('UCSB-CHG/CHIRPS/DAILY')
@@ -57,7 +62,7 @@ ndvi = s2.normalizedDifference(['B8', 'B4']).rename('ndvi').clip(roi)
 
 # 6. Masking Air Permanen (Waduk & Laut)
 jrc = ee.Image("JRC/GSW1_4/GlobalSurfaceWater").clip(roi)
-permanent_water = jrc.select('occurrence').gt(70).unmask(0)
+permanent_water = jrc.select('occurrence').gt(80).unmask(0)
 
 # Target Latih Sentinel-1
 s1_train = (ee.ImageCollection('COPERNICUS/S1_GRD')
@@ -80,7 +85,7 @@ composite = dem.addBands(slope).addBands(twi).addBands(chirps).addBands(ndvi).ad
 # 7. Latih Model Random Forest
 print("Sedang melatih model AI...")
 samples = composite.stratifiedSample(
-    numPoints=1500,
+    numPoints=2500,
     classBand='flood_label',
     region=roi,
     scale=30,

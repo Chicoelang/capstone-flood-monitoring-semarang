@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-02T09:38:11.275108Z",
+  "updatedAt": "2026-12-03T14:00:22.530552Z",
   "layers": {
-    "susceptibility": "https://earthengine.googleapis.com/v1/projects/earthengine-legacy/maps/c4dec2af707544e7ec56b33ba789b65a-137c25cdaeb6a7300028d17582023812/tiles/{z}/{x}/{y}",
-    "susceptibilityFull": "https://earthengine.googleapis.com/v1/projects/earthengine-legacy/maps/de0d78b4c6eb821dc14d36d8b7b7e963-a6329d1ed9bf22b4cfc6ab70d1a1af17/tiles/{z}/{x}/{y}",
-    "sentinelRadar": "https://earthengine.googleapis.com/v1/projects/earthengine-legacy/maps/eeb06a5a8985dd5b61669da912488806-3bdff6f18acb2ac09e303831041026c9/tiles/{z}/{x}/{y}",
-    "liveFlood": "https://earthengine.googleapis.com/v1/projects/earthengine-legacy/maps/8359289b3b72538a9f2b6b477db277d7-09620122a96ef3c867c190bd257e650f/tiles/{z}/{x}/{y}",
-    "boundary": "https://earthengine.googleapis.com/v1/projects/earthengine-legacy/maps/0c6228e4cbeec3889647e81ea63912e0-e5accf4c6b3f9f193e32482f35bf7f0b/tiles/{z}/{x}/{y}"
+    "susceptibility": "https://earthengine.googleapis.com/v1/projects/earthengine-legacy/maps/8aa419b730a863129b0e6e7fa48b3227-8d5e8b1288f2270c5162ca32138de558/tiles/{z}/{x}/{y}",
+    "susceptibilityFull": "https://earthengine.googleapis.com/v1/projects/earthengine-legacy/maps/02df2eb9fe18c5b492bd898bdddf280d-cf4e95865b500831fcaff35f55ff3d46/tiles/{z}/{x}/{y}",
+    "sentinelRadar": "https://earthengine.googleapis.com/v1/projects/earthengine-legacy/maps/2563564235fd5622c4cde29942f0b320-428c5e585fd94cac5aae66ae2a50f811/tiles/{z}/{x}/{y}",
+    "liveFlood": "https://earthengine.googleapis.com/v1/projects/earthengine-legacy/maps/1efb5f4b7fc2ea5ed063c0c36ceab972-2eb45596455cefeb06b6402a79335a7b/tiles/{z}/{x}/{y}",
+    "boundary": "https://earthengine.googleapis.com/v1/projects/earthengine-legacy/maps/0c6228e4cbeec3889647e81ea63912e0-f101d5adb3649831057e4195bfcf099c/tiles/{z}/{x}/{y}"
   }
 }
